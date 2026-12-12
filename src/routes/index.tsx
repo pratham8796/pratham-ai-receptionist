@@ -12,8 +12,8 @@ export const Route = createFileRoute("/")({
 });
 
 // Contact details — replace placeholders with the owner's real number and email.
-const PHONE = "+910000000000";
-const EMAIL = "hello@example.com";
+const PHONE = "+918796302334";
+const EMAIL = "prathamprajapati127@gmail.com";
 const WA = PHONE.replace(/\D/g, "");
 
 const services = [
