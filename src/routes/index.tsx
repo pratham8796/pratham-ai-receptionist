@@ -1,23 +1,159 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Pratham AI — AI Automation & Voice Agent Agency" },
+      { name: "description", content: "AI chatbots, 24/7 voice agents and automated lead capture that turn every conversation into revenue." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const services = [
+  { icon: "💬", title: "AI Website Chatbots", text: "Trained on your business, answering questions and qualifying visitors in real time — on brand, in any language." },
+  { icon: "📞", title: "24/7 AI Voice Agents", text: "Human-sounding agents that answer calls, book appointments and never put a customer on hold. Ever." },
+  { icon: "⚡", title: "Automated Lead Capture", text: "Every inquiry captured, enriched and routed to your CRM instantly, with follow-ups that run themselves." },
+];
+
+const testimonials = [
+  { quote: "Our AI receptionist books 40% more appointments than our front desk did. It paid for itself in three weeks.", name: "Ananya Mehta", role: "Founder, Lumière Aesthetics" },
+  { quote: "Pratham AI delivered the most polished automation we've seen. Leads now hit our CRM in seconds, not days.", name: "Daniel Brooks", role: "VP Growth, Northpeak Realty" },
+  { quote: "We stopped missing after-hours calls entirely. Customers can't tell they're talking to an AI.", name: "Rohan Kapoor", role: "COO, UrbanFix Services" },
+];
+
+const script = [
+  { who: "caller", text: "Hi, do you have any openings tomorrow afternoon?" },
+  { who: "ai", text: "Absolutely! I have 2:30 PM and 4:00 PM available. Which works best for you?" },
+  { who: "caller", text: "4 PM please. It's for a consultation." },
+  { who: "ai", text: "Perfect — you're booked for 4:00 PM tomorrow. I've sent a confirmation text. Anything else?" },
+];
+
 function Index() {
+  const [step, setStep] = useState(0);
+  const [sent, setSent] = useState(false);
+  const live = step > 0 && step <= script.length;
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="relative overflow-hidden bg-background font-sans text-foreground">
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[700px] w-[1100px] -translate-x-1/2 rounded-full bg-glow opacity-25 blur-[140px]" />
+
+      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+        <a href="#top" className="font-display text-xl font-bold tracking-tight">Pratham<span className="text-glow"> AI</span></a>
+        <nav className="hidden gap-8 text-sm text-muted-foreground md:flex">
+          <a href="#demo" className="hover:text-foreground">Demo</a>
+          <a href="#services" className="hover:text-foreground">Services</a>
+          <a href="#clients" className="hover:text-foreground">Clients</a>
+        </nav>
+        <a href="#contact" className="rounded-full border border-border px-4 py-2 text-sm hover:bg-muted">Book a call</a>
+      </header>
+
+      <section id="top" className="relative z-10 mx-auto max-w-5xl px-6 pb-28 pt-20 text-center md:pt-28">
+        <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" /> AI Automation Agency
+        </span>
+        <h1 className="mt-8 font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
+          Your business, <span className="text-glow">always on.</span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
+          We design AI voice agents and chatbots that answer every call, capture every lead and book every appointment — 24 hours a day.
+        </p>
+        <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+          <a href="#contact" className="rounded-full bg-glow px-8 py-4 font-semibold text-primary-foreground shadow-[0_0_40px_-5px_var(--primary)] transition hover:scale-105">Book a Free Strategy Call</a>
+          <a href="#demo" className="glass rounded-full px-8 py-4 font-semibold hover:bg-muted">Hear the live demo</a>
+        </div>
+        <div className="mx-auto mt-20 grid max-w-3xl grid-cols-3 gap-6 border-t border-border pt-10">
+          {[["24/7", "Always answering"], ["<1s", "Response time"], ["3.2×", "More booked leads"]].map(([n, l]) => (
+            <div key={l}><div className="font-display text-3xl font-bold md:text-4xl">{n}</div><div className="mt-1 text-xs text-muted-foreground md:text-sm">{l}</div></div>
+          ))}
+        </div>
+      </section>
+
+      <section id="demo" className="relative z-10 mx-auto max-w-6xl px-6 py-24">
+        <div className="grid items-center gap-12 md:grid-cols-2">
+          <div>
+            <p className="text-sm uppercase tracking-[0.2em] text-accent">Live AI Receptionist Demo</p>
+            <h2 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">Meet Aria, the receptionist who never sleeps.</h2>
+            <p className="mt-6 text-muted-foreground">Watch how Aria handles a real booking call — understanding intent, checking availability and confirming in seconds.</p>
+            <button onClick={() => setStep(step >= script.length ? 0 : step + 1)} className="mt-8 rounded-full bg-glow px-7 py-3.5 font-semibold text-primary-foreground transition hover:scale-105">
+              {step === 0 ? "▶ Start demo call" : step >= script.length ? "↺ Replay call" : "Next message →"}
+            </button>
+          </div>
+          <div className="glass rounded-3xl p-6 shadow-[0_0_80px_-20px_var(--primary)]">
+            <div className="flex items-center gap-4 border-b border-border pb-5">
+              <div className="relative h-12 w-12 shrink-0">
+                {live && <span className="animate-ring absolute inset-0 rounded-full bg-primary" />}
+                <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-glow font-display font-bold text-primary-foreground">A</div>
+              </div>
+              <div className="min-w-0 flex-1"><div className="font-semibold">Aria · AI Receptionist</div><div className="text-xs text-muted-foreground">{step === 0 ? "Ready" : step >= script.length ? "Call completed" : "On call · 00:0" + step * 4}</div></div>
+              <div className="flex h-8 items-center gap-1">
+                {[0, 1, 2, 3, 4].map((i) => <span key={i} className={`w-1 rounded-full bg-accent ${live ? "animate-wave" : ""}`} style={{ height: "100%", animationDelay: `${i * 0.12}s`, transform: live ? undefined : "scaleY(0.3)" }} />)}
+              </div>
+            </div>
+            <div className="mt-5 min-h-[280px] space-y-3">
+              {step === 0 && <p className="pt-24 text-center text-sm text-muted-foreground">Press start to hear Aria in action.</p>}
+              {script.slice(0, step).map((m, i) => (
+                <div key={i} className={`flex ${m.who === "ai" ? "justify-start" : "justify-end"}`}>
+                  <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm ${m.who === "ai" ? "bg-primary/20 text-foreground" : "bg-muted text-muted-foreground"}`}>{m.text}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="relative z-10 mx-auto max-w-6xl px-6 py-24">
+        <p className="text-center text-sm uppercase tracking-[0.2em] text-accent">Services</p>
+        <h2 className="mt-4 text-center font-display text-4xl font-bold tracking-tight md:text-5xl">Automation that pays for itself.</h2>
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {services.map((s) => (
+            <div key={s.title} className="glass group rounded-3xl p-8 transition hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_0_60px_-20px_var(--primary)]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-glow text-2xl">{s.icon}</div>
+              <h3 className="mt-6 font-display text-xl font-semibold">{s.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="clients" className="relative z-10 mx-auto max-w-6xl px-6 py-24">
+        <h2 className="text-center font-display text-4xl font-bold tracking-tight md:text-5xl">Trusted by teams who <span className="text-glow">hate missed revenue.</span></h2>
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {testimonials.map((t) => (
+            <figure key={t.name} className="glass rounded-3xl p-8">
+              <div className="text-gold">★★★★★</div>
+              <blockquote className="mt-4 leading-relaxed">“{t.quote}”</blockquote>
+              <figcaption className="mt-6 text-sm"><div className="font-semibold">{t.name}</div><div className="text-muted-foreground">{t.role}</div></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" className="relative z-10 mx-auto max-w-4xl px-6 py-24">
+        <div className="glass relative overflow-hidden rounded-[2rem] p-8 md:p-14">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-glow opacity-30 blur-[100px]" />
+          <h2 className="relative font-display text-4xl font-bold tracking-tight md:text-5xl">Book a Free Strategy Call</h2>
+          <p className="relative mt-4 text-muted-foreground">30 minutes. A custom automation roadmap for your business. No obligation.</p>
+          {sent ? (
+            <p className="relative mt-10 rounded-2xl bg-primary/20 p-6 font-medium">Thank you — we'll reach out within 24 hours to schedule your call.</p>
+          ) : (
+            <form className="relative mt-10 grid gap-4 md:grid-cols-2" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+              {[["Full name", "text"], ["Work email", "email"], ["Company", "text"], ["Phone", "tel"]].map(([l, t]) => (
+                <label key={l} className="text-sm text-muted-foreground">{l}
+                  <input required={l !== "Phone"} type={t} className="mt-2 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-foreground outline-hidden focus:border-primary" />
+                </label>
+              ))}
+              <label className="text-sm text-muted-foreground md:col-span-2">What would you like to automate?
+                <textarea rows={3} className="mt-2 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-foreground outline-hidden focus:border-primary" />
+              </label>
+              <button className="rounded-full bg-glow px-8 py-4 font-semibold text-primary-foreground transition hover:scale-[1.02] md:col-span-2">Book my free call</button>
+            </form>
+          )}
+        </div>
+      </section>
+
+      <footer className="relative z-10 border-t border-border py-10 text-center text-sm text-muted-foreground">© 2026 Pratham AI. All rights reserved.</footer>
     </div>
   );
 }
