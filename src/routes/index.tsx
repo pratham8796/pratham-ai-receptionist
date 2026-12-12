@@ -11,6 +11,11 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+// Contact details — replace placeholders with the owner's real number and email.
+const PHONE = "+910000000000";
+const EMAIL = "hello@example.com";
+const WA = PHONE.replace(/\D/g, "");
+
 const services = [
   { icon: "💬", title: "AI Website Chatbots", text: "Trained on your business, answering questions and qualifying visitors in real time — on brand, in any language." },
   { icon: "📞", title: "24/7 AI Voice Agents", text: "Human-sounding agents that answer calls, book appointments and never put a customer on hold. Ever." },
@@ -136,20 +141,31 @@ function Index() {
           <h2 className="relative font-display text-4xl font-bold tracking-tight md:text-5xl">Book a Free Strategy Call</h2>
           <p className="relative mt-4 text-muted-foreground">30 minutes. A custom automation roadmap for your business. No obligation.</p>
           {sent ? (
-            <p className="relative mt-10 rounded-2xl bg-primary/20 p-6 font-medium">Thank you — we'll reach out within 24 hours to schedule your call.</p>
+            <p className="relative mt-10 rounded-2xl bg-primary/20 p-6 font-medium">Thank you — your details are opening in WhatsApp. Just press send and we'll reply shortly.</p>
           ) : (
-            <form className="relative mt-10 grid gap-4 md:grid-cols-2" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+            <form className="relative mt-10 grid gap-4 md:grid-cols-2" onSubmit={(e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              const msg = `New strategy call request\nName: ${f.get("Full name")}\nEmail: ${f.get("Work email")}\nCompany: ${f.get("Company")}\nPhone: ${f.get("Phone")}\nNeeds: ${f.get("needs")}`;
+              window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank");
+              setSent(true);
+            }}>
               {[["Full name", "text"], ["Work email", "email"], ["Company", "text"], ["Phone", "tel"]].map(([l, t]) => (
                 <label key={l} className="text-sm text-muted-foreground">{l}
-                  <input required={l !== "Phone"} type={t} className="mt-2 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-foreground outline-hidden focus:border-primary" />
+                  <input name={l} required={l !== "Phone"} type={t} className="mt-2 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-foreground outline-hidden focus:border-primary" />
                 </label>
               ))}
               <label className="text-sm text-muted-foreground md:col-span-2">What would you like to automate?
-                <textarea rows={3} className="mt-2 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-foreground outline-hidden focus:border-primary" />
+                <textarea name="needs" rows={3} className="mt-2 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-foreground outline-hidden focus:border-primary" />
               </label>
               <button className="rounded-full bg-glow px-8 py-4 font-semibold text-primary-foreground transition hover:scale-[1.02] md:col-span-2">Book my free call</button>
             </form>
           )}
+          <div className="relative mt-10 grid gap-3 border-t border-border pt-8 sm:grid-cols-3">
+            <a href={`tel:${PHONE}`} className="glass rounded-2xl px-5 py-4 text-center font-semibold hover:bg-muted">📞 Call us</a>
+            <a href={`https://wa.me/${WA}`} target="_blank" rel="noreferrer" className="glass rounded-2xl px-5 py-4 text-center font-semibold hover:bg-muted">💬 WhatsApp</a>
+            <a href={`mailto:${EMAIL}`} className="glass rounded-2xl px-5 py-4 text-center font-semibold hover:bg-muted">✉️ Email us</a>
+          </div>
         </div>
       </section>
 
