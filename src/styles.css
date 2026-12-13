@@ -8,6 +8,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@n8n/chat/style.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -184,3 +185,76 @@
 @keyframes wave { 0%,100% { transform: scaleY(.3) } 50% { transform: scaleY(1) } }
 @utility animate-ring { animation: pulse-ring 2s ease-out infinite; }
 @utility animate-wave { animation: wave 1s ease-in-out infinite; }
+
+/* Official n8n chat: scoped to avoid changing the rest of the website. */
+#pratham-ai-chat {
+  --chat--font-family: var(--font-sans);
+  --chat--color--primary: var(--primary);
+  --chat--color--primary-shade-50: var(--accent);
+  --chat--color--primary--shade-100: var(--primary);
+  --chat--color--secondary: var(--accent);
+  --chat--color-secondary-shade-50: var(--primary);
+  --chat--color-white: var(--foreground);
+  --chat--color-light: var(--card);
+  --chat--color-light-shade-50: var(--muted);
+  --chat--color-light-shade-100: var(--muted-foreground);
+  --chat--color-dark: var(--background);
+  --chat--color-medium: var(--muted);
+  --chat--color-disabled: var(--muted);
+  --chat--color-typing: var(--accent);
+  --chat--window--width: min(390px, calc(100vw - 32px));
+  --chat--window--height: min(570px, calc(100dvh - 112px));
+  --chat--window--right: max(16px, env(safe-area-inset-right));
+  --chat--window--bottom: max(16px, env(safe-area-inset-bottom));
+  --chat--window--border: 1px solid color-mix(in oklch, var(--primary) 40%, var(--border));
+  --chat--window--border-radius: 24px;
+  --chat--border-radius: 12px;
+  --chat--header--background: var(--gradient-glow);
+  --chat--header--color: var(--primary-foreground);
+  --chat--header--padding: 22px;
+  --chat--heading--font-size: 1.5rem;
+  --chat--subtitle--font-size: 0.8rem;
+  --chat--message--font-size: 0.875rem;
+  --chat--message--bot--background: var(--muted);
+  --chat--message--bot--color: var(--foreground);
+  --chat--message--user--background: var(--gradient-glow);
+  --chat--message--user--color: var(--primary-foreground);
+  --chat--body--background: var(--background);
+  --chat--footer--background: var(--card);
+  --chat--footer--color: var(--foreground);
+  --chat--footer--border-top: 1px solid var(--border);
+  --chat--input--background: var(--card);
+  --chat--input--text-color: var(--foreground);
+  --chat--input--container--background: var(--card);
+  --chat--input--send--button--background: var(--card);
+  --chat--input--send--button--color: var(--accent);
+  --chat--input--send--button--background-hover: var(--muted);
+  --chat--input--send--button--color-hover: var(--primary);
+  --chat--toggle--background: var(--gradient-glow);
+  --chat--toggle--hover--background: var(--gradient-glow);
+  --chat--toggle--active--background: var(--gradient-glow);
+  --chat--toggle--color: var(--primary-foreground);
+  --chat--toggle--size: 60px;
+  color: var(--foreground);
+}
+#pratham-ai-chat .chat-window {
+  overflow: hidden;
+  box-shadow: 0 20px 80px color-mix(in oklch, var(--background) 80%, transparent), 0 0 40px color-mix(in oklch, var(--primary) 20%, transparent);
+}
+#pratham-ai-chat .chat-window-toggle {
+  border: 1px solid color-mix(in oklch, var(--foreground) 25%, transparent);
+  box-shadow: 0 0 32px color-mix(in oklch, var(--primary) 40%, transparent);
+}
+#pratham-ai-chat .chat-window-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+#pratham-ai-chat .chat-heading h1 { font-family: var(--font-display); }
+#pratham-ai-chat textarea::placeholder { color: var(--muted-foreground); }
+#pratham-ai-chat textarea:disabled { opacity: 0.7; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  #pratham-ai-chat *, #pratham-ai-chat *::before, #pratham-ai-chat *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

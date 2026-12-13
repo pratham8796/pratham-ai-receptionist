@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Chat integration
+- Mount the official n8n chat once in the root layout; dynamically import it inside an effect and unmount on cleanup to keep browser-only Vue code out of SSR.
+- Keep the public chat endpoint in src/lib/chat-config.ts and disable sending for non-production webhook URLs so visitor messages are not posted to a service homepage.
+- Scope n8n theme overrides to #pratham-ai-chat and reuse website color tokens to avoid affecting the page design.
