@@ -1,4 +1,4 @@
 # Current tasks
 
 - [x] Add and check the official n8n floating widget with matching dark purple/cyan styling.
-- [ ] Enable live replies after the owner supplies the complete n8n Chat Trigger Production URL; verify the active workflow allows the website origins.
+- [x] Connect the supplied production webhook, display a real n8n reply in the widget, and verify the published website origin is allowed.
