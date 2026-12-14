@@ -37,3 +37,7 @@ use the editor.
 ## Contact form
 - Validate contact submissions with the shared Zod schema on both sides and send through a server function to the fixed public webhook, preventing arbitrary destination requests and browser CORS failures.
 - Show contact success only after an HTTP success from n8n; do not retry automatically because submissions can trigger real workflows.
+
+## Voice demo
+- Use the official Vapi browser SDK through a lazy import inside the start-call action so browser audio code stays out of SSR; the public key and assistant ID belong in src/lib/vapi-call.ts.
+- Keep one shared call state for both demo buttons, transition to active only on Vapi's call-start event, and release the SDK and microphone on hangup and unmount.
