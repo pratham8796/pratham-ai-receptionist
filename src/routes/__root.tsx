@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AIChatWidget } from "../components/AIChatWidget";
+import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -128,6 +129,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <AIChatWidget />
+      <Toaster theme="dark" position="top-right" toastOptions={{ style: { background: "var(--background)", color: "var(--foreground)", border: "1px solid var(--primary)", borderRadius: "1rem", boxShadow: "0 0 30px -10px var(--primary)" } }} />
     </QueryClientProvider>
   );
 }

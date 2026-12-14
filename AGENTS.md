@@ -33,3 +33,7 @@ use the editor.
 - Mount the official n8n chat once in the root layout; dynamically import it inside an effect and unmount on cleanup to keep browser-only Vue code out of SSR.
 - Keep the public chat endpoint in src/lib/chat-config.ts and disable sending for non-production webhook URLs so visitor messages are not posted to a service homepage.
 - Scope n8n theme overrides to #pratham-ai-chat and reuse website color tokens to avoid affecting the page design.
+
+## Contact form
+- Validate contact submissions with the shared Zod schema on both sides and send through a server function to the fixed public webhook, preventing arbitrary destination requests and browser CORS failures.
+- Show contact success only after an HTTP success from n8n; do not retry automatically because submissions can trigger real workflows.

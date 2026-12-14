@@ -1,5 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { contactSchema } from "@/lib/contact";
+import { submitContact } from "@/lib/contact.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,7 +42,9 @@ const script = [
 
 function Index() {
   const [step, setStep] = useState(0);
-  const [sent, setSent] = useState(false);
+  const [formError, setFormError] = useState("");
+  const sendContact = useServerFn(submitContact);
+  const contactMutation = useMutation({ mutationFn: sendContact, retry: false });
   const live = step > 0 && step <= script.length;
 
   return (
@@ -140,27 +147,48 @@ function Index() {
           <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-glow opacity-30 blur-[100px]" />
           <h2 className="relative font-display text-4xl font-bold tracking-tight md:text-5xl">Book a Free Strategy Call</h2>
           <p className="relative mt-4 text-muted-foreground">30 minutes. A custom automation roadmap for your business. No obligation.</p>
-          {sent ? (
-            <p className="relative mt-10 rounded-2xl bg-primary/20 p-6 font-medium">Thank you — your details are opening in WhatsApp. Just press send and we'll reply shortly.</p>
-          ) : (
-            <form className="relative mt-10 grid gap-4 md:grid-cols-2" onSubmit={(e) => {
+            <form className="relative mt-10 grid gap-4 md:grid-cols-2" onSubmit={async (e) => {
               e.preventDefault();
-              const f = new FormData(e.currentTarget);
-              const msg = `New strategy call request\nName: ${f.get("Full name")}\nEmail: ${f.get("Work email")}\nCompany: ${f.get("Company")}\nPhone: ${f.get("Phone")}\nNeeds: ${f.get("needs")}`;
-              window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank");
-              setSent(true);
+              if (contactMutation.isPending) return;
+              const form = e.currentTarget;
+              const f = new FormData(form);
+              const parsed = contactSchema.safeParse({
+                name: f.get("Full name"), email: f.get("Work email"),
+                company: f.get("Company"), phone: f.get("Phone"), message: f.get("needs"),
+              });
+              setFormError("");
+              if (!parsed.success) {
+                setFormError(parsed.error.issues[0]?.message ?? "Please check your details.");
+                return;
+              }
+              try {
+                const result = await contactMutation.mutateAsync({ data: parsed.data });
+                if (!result.ok) {
+                  setFormError(result.error);
+                  toast.error(result.error);
+                  return;
+                }
+                form.reset();
+                toast.success("Thank you! Pratham's team will call you shortly.", { duration: 6000 });
+              } catch {
+                const message = "Your request couldn't be sent. Please try again or contact us directly.";
+                setFormError(message);
+                toast.error(message);
+              }
             }}>
+              <fieldset disabled={contactMutation.isPending} className="contents">
               {[["Full name", "text"], ["Work email", "email"], ["Company", "text"], ["Phone", "tel"]].map(([l, t]) => (
                 <label key={l} className="text-sm text-muted-foreground">{l}
-                  <input name={l} required={l !== "Phone"} type={t} className="mt-2 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-foreground outline-hidden focus:border-primary" />
+                  <input name={l} required type={t} maxLength={l === "Full name" ? 100 : l === "Work email" ? 255 : l === "Company" ? 200 : 30} className="mt-2 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-foreground outline-hidden focus:border-primary" />
                 </label>
               ))}
               <label className="text-sm text-muted-foreground md:col-span-2">What would you like to automate?
-                <textarea name="needs" rows={3} className="mt-2 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-foreground outline-hidden focus:border-primary" />
+                <textarea name="needs" rows={3} maxLength={2000} className="mt-2 w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-foreground outline-hidden focus:border-primary" />
               </label>
-              <button className="rounded-full bg-glow px-8 py-4 font-semibold text-primary-foreground transition hover:scale-[1.02] md:col-span-2">Book my free call</button>
+              {formError && <p role="alert" className="text-sm text-foreground md:col-span-2">{formError}</p>}
+              <button disabled={contactMutation.isPending} className="rounded-full bg-glow px-8 py-4 font-semibold text-primary-foreground transition hover:scale-[1.02] disabled:cursor-wait disabled:opacity-60 md:col-span-2">{contactMutation.isPending ? "Sending request…" : "Book my free call"}</button>
+              </fieldset>
             </form>
-          )}
           <div className="relative mt-10 grid gap-3 border-t border-border pt-8 sm:grid-cols-3">
             <a href={`tel:${PHONE}`} className="glass rounded-2xl px-5 py-4 text-center font-semibold hover:bg-muted">📞 Call us</a>
             <a href={`https://wa.me/${WA}`} target="_blank" rel="noreferrer" className="glass rounded-2xl px-5 py-4 text-center font-semibold hover:bg-muted">💬 WhatsApp</a>
