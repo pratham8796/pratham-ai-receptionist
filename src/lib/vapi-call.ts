@@ -98,5 +98,5 @@ export function vapiErrorMessage(error: unknown): string {
     return "Your microphone is busy. Close other apps using it, then try again.";
   }
   if (/AbortError/.test(signature)) return "Call setup was cancelled. You can start again when you're ready.";
-  return "Nova couldn't connect. Check your internet connection and try again.";
+  return "Nova couldn't start the call right now. Please try again in a moment.";
 }

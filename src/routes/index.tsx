@@ -5,6 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { contactSchema } from "@/lib/contact";
 import { submitContact } from "@/lib/contact.functions";
+import { useVapiCall } from "@/hooks/use-vapi-call";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,19 +34,15 @@ const testimonials = [
   { quote: "We stopped missing after-hours calls entirely. Customers can't tell they're talking to an AI.", name: "Rohan Kapoor", role: "COO, UrbanFix Services" },
 ];
 
-const script = [
-  { who: "caller", text: "Hi, do you have any openings tomorrow afternoon?" },
-  { who: "ai", text: "Absolutely! I have 2:30 PM and 4:00 PM available. Which works best for you?" },
-  { who: "caller", text: "4 PM please. It's for a consultation." },
-  { who: "ai", text: "Perfect — you're booked for 4:00 PM tomorrow. I've sent a confirmation text. Anything else?" },
-];
 
 function Index() {
-  const [step, setStep] = useState(0);
+  const call = useVapiCall();
   const [formError, setFormError] = useState("");
   const sendContact = useServerFn(submitContact);
   const contactMutation = useMutation({ mutationFn: sendContact, retry: false });
-  const live = step > 0 && step <= script.length;
+  const live = call.status === "active";
+  const callLabel = call.status === "connecting" ? "Connecting to Nova…" : call.status === "ending" ? "Ending call…" : live ? "Call Active - Click to End" : null;
+  const callButtonClass = live ? "call-active-glow" : "";
 
   return (
     <div className="relative overflow-hidden bg-background font-sans text-foreground">
@@ -73,7 +70,7 @@ function Index() {
         </p>
         <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
           <a href="#contact" className="rounded-full bg-glow px-8 py-4 font-semibold text-primary-foreground shadow-[0_0_40px_-5px_var(--primary)] transition hover:scale-105">Book a Free Strategy Call</a>
-          <a href="#demo" className="glass rounded-full px-8 py-4 font-semibold hover:bg-muted">Hear the live demo</a>
+          <button type="button" onClick={() => { document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" }); void call.toggleCall(); }} disabled={call.isBusy} aria-pressed={live} className={`glass rounded-full px-8 py-4 font-semibold hover:bg-muted disabled:cursor-wait disabled:opacity-70 ${callButtonClass}`}>{callLabel ?? "Hear the live demo"}</button>
         </div>
         <div className="mx-auto mt-20 grid max-w-3xl grid-cols-3 gap-6 border-t border-border pt-10">
           {[["24/7", "Always answering"], ["<1s", "Response time"], ["3.2×", "More booked leads"]].map(([n, l]) => (
@@ -86,28 +83,29 @@ function Index() {
         <div className="grid items-center gap-12 md:grid-cols-2">
           <div>
             <p className="text-sm uppercase tracking-[0.2em] text-accent">Live AI Receptionist Demo</p>
-            <h2 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">Meet Aria, the receptionist who never sleeps.</h2>
-            <p className="mt-6 text-muted-foreground">Watch how Aria handles a real booking call — understanding intent, checking availability and confirming in seconds.</p>
-            <button onClick={() => setStep(step >= script.length ? 0 : step + 1)} className="mt-8 rounded-full bg-glow px-7 py-3.5 font-semibold text-primary-foreground transition hover:scale-105">
-              {step === 0 ? "▶ Start demo call" : step >= script.length ? "↺ Replay call" : "Next message →"}
+            <h2 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">Meet Nova, the receptionist who never sleeps.</h2>
+            <p className="mt-6 text-muted-foreground">Talk to Nova live from your browser. Allow microphone access when asked, then speak naturally.</p>
+            <button type="button" onClick={() => void call.toggleCall()} disabled={call.isBusy} aria-pressed={live} className={`mt-8 rounded-full bg-glow px-7 py-3.5 font-semibold text-primary-foreground transition hover:scale-105 disabled:cursor-wait disabled:opacity-70 ${callButtonClass}`}>
+              {callLabel ?? "▶ Start demo call"}
             </button>
+            {call.error && <p role="alert" className="mt-4 text-sm text-destructive">{call.error}</p>}
           </div>
           <div className="glass rounded-3xl p-6 shadow-[0_0_80px_-20px_var(--primary)]">
             <div className="flex items-center gap-4 border-b border-border pb-5">
               <div className="relative h-12 w-12 shrink-0">
                 {live && <span className="animate-ring absolute inset-0 rounded-full bg-primary" />}
-                <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-glow font-display font-bold text-primary-foreground">A</div>
+                <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-glow font-display font-bold text-primary-foreground">N</div>
               </div>
-              <div className="min-w-0 flex-1"><div className="font-semibold">Aria · AI Receptionist</div><div className="text-xs text-muted-foreground">{step === 0 ? "Ready" : step >= script.length ? "Call completed" : "On call · 00:0" + step * 4}</div></div>
+              <div className="min-w-0 flex-1"><div className="font-semibold">Nova · AI Receptionist</div><div className="text-xs text-muted-foreground">{live ? (call.isAssistantSpeaking ? "Nova is speaking…" : "Listening…") : call.status === "connecting" ? "Requesting microphone…" : "Ready"}</div></div>
               <div className="flex h-8 items-center gap-1">
-                {[0, 1, 2, 3, 4].map((i) => <span key={i} className={`w-1 rounded-full bg-accent ${live ? "animate-wave" : ""}`} style={{ height: "100%", animationDelay: `${i * 0.12}s`, transform: live ? undefined : "scaleY(0.3)" }} />)}
+                {[0, 1, 2, 3, 4].map((i) => <span key={i} className={`w-1 rounded-full bg-accent ${live && call.isAssistantSpeaking ? "animate-wave" : ""}`} style={{ height: "100%", animationDelay: `${i * 0.12}s`, transform: live && call.isAssistantSpeaking ? undefined : "scaleY(0.3)" }} />)}
               </div>
             </div>
             <div className="mt-5 min-h-[280px] space-y-3">
-              {step === 0 && <p className="pt-24 text-center text-sm text-muted-foreground">Press start to hear Aria in action.</p>}
-              {script.slice(0, step).map((m, i) => (
-                <div key={i} className={`flex ${m.who === "ai" ? "justify-start" : "justify-end"}`}>
-                  <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm ${m.who === "ai" ? "bg-primary/20 text-foreground" : "bg-muted text-muted-foreground"}`}>{m.text}</div>
+              {call.transcript.length === 0 && <p className="pt-24 text-center text-sm text-muted-foreground">{live ? "Say hello to Nova…" : "Press start to talk with Nova."}</p>}
+              {call.transcript.map((m, i) => (
+                <div key={i} className={`flex ${m.role === "assistant" ? "justify-start" : "justify-end"}`}>
+                  <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm ${m.role === "assistant" ? "bg-primary/20 text-foreground" : "bg-muted text-muted-foreground"}`}>{m.text}</div>
                 </div>
               ))}
             </div>

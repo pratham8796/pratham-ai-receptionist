@@ -258,3 +258,6 @@
     transition: none !important;
   }
 }
+
+@keyframes call-glow { 0%,100% { box-shadow: 0 0 18px -2px var(--primary), 0 0 0 0 color-mix(in oklch, var(--accent) 50%, transparent) } 50% { box-shadow: 0 0 42px 2px var(--accent), 0 0 0 6px color-mix(in oklch, var(--accent) 0%, transparent) } }
+@utility call-active-glow { animation: call-glow 1.6s ease-in-out infinite; outline: 2px solid var(--accent); outline-offset: 2px; }

@@ -52,7 +52,10 @@ export function useVapiCall() {
     startingRef.current = true;
     dispatch({ type: "start" });
     try {
-      const { default: VapiClient } = await import("@vapi-ai/web");
+      const vapiModule = await import("@vapi-ai/web");
+      // The SDK is CommonJS, so some bundlers wrap its default export a second time.
+      const maybeNested = vapiModule.default as unknown as { default?: typeof Vapi };
+      const VapiClient = maybeNested.default ?? vapiModule.default;
       if (!mountedRef.current) return;
       let vapi = vapiRef.current;
       if (!vapi) {
@@ -68,12 +71,14 @@ export function useVapiCall() {
         });
         vapi.on("error", (error: unknown) => {
           if (isNonFatalVapiError(error)) return;
+          console.error("Nova call error", error);
           if (mountedRef.current) dispatch({ type: "call-error", message: vapiErrorMessage(error) });
           void vapi?.stop().catch(() => undefined);
         });
       }
       await vapi.start(VAPI_ASSISTANT_ID);
     } catch (error: unknown) {
+      console.error("Nova call failed to start", error);
       if (mountedRef.current) dispatch({ type: "call-error", message: vapiErrorMessage(error) });
       await vapiRef.current?.stop().catch(() => undefined);
     } finally {
