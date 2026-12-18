@@ -41,3 +41,8 @@ use the editor.
 ## Voice demo
 - Use the official Vapi browser SDK through a lazy import inside the start-call action so browser audio code stays out of SSR; the public key and assistant ID belong in src/lib/vapi-call.ts.
 - Keep one shared call state for both demo buttons, transition to active only on Vapi's call-start event, and release the SDK and microphone on hangup and unmount.
+- Keep the `events` alias in vite.config.ts: the Vapi SDK requires Node's `events`, and without the alias the browser build swaps in an empty stub and the SDK crashes on load.
+
+## Page structure
+- Home page sections live as components in src/components/site, with their rules (calculator maths, plans, UPI details, payment schema) in src/lib so they stay testable.
+- Payment confirmations (UTR) reuse the lead webhook helper in src/lib/contact.server.ts so every visitor submission goes through one fixed destination.

@@ -6,20 +6,30 @@ import { toast } from "sonner";
 import { contactSchema } from "@/lib/contact";
 import { submitContact } from "@/lib/contact.functions";
 import { useVapiCall } from "@/hooks/use-vapi-call";
+import { HeroVisual } from "@/components/site/HeroVisual";
+import { RoiCalculator } from "@/components/site/RoiCalculator";
+import { IndustryTabs } from "@/components/site/IndustryTabs";
+import { Pricing } from "@/components/site/Pricing";
+import { FloatingContact } from "@/components/site/FloatingContact";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Pratham AI — AI Automation & Voice Agent Agency" },
       { name: "description", content: "AI chatbots, 24/7 voice agents and automated lead capture that turn every conversation into revenue." },
+      { property: "og:title", content: "Pratham AI — AI Automation & Voice Agent Agency" },
+      { property: "og:description", content: "AI chatbots, 24/7 voice agents and automated lead capture that turn every conversation into revenue." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
 });
 
-// Contact details — replace placeholders with the owner's real number and email.
 const PHONE = "+918796302334";
-const EMAIL = "prathamprajapati127@gmail.com";
+const PHONE_DISPLAY = "+91 8796302334";
+const EMAIL = "prathamsinhg12345@gmail.com";
+const ADDRESS = "Roza Jalalpur, Greater Noida, UP, India";
 const WA = PHONE.replace(/\D/g, "");
 
 const services = [
@@ -52,25 +62,32 @@ function Index() {
         <a href="#top" className="font-display text-xl font-bold tracking-tight">Pratham<span className="text-glow"> AI</span></a>
         <nav className="hidden gap-8 text-sm text-muted-foreground md:flex">
           <a href="#demo" className="hover:text-foreground">Demo</a>
+          <a href="#roi" className="hover:text-foreground">Savings</a>
+          <a href="#industries" className="hover:text-foreground">Industries</a>
           <a href="#services" className="hover:text-foreground">Services</a>
-          <a href="#clients" className="hover:text-foreground">Clients</a>
+          <a href="#pricing" className="hover:text-foreground">Pricing</a>
         </nav>
         <a href="#contact" className="rounded-full border border-border px-4 py-2 text-sm hover:bg-muted">Book a call</a>
       </header>
 
-      <section id="top" className="relative z-10 mx-auto max-w-5xl px-6 pb-28 pt-20 text-center md:pt-28">
+      <section id="top" className="relative z-10 mx-auto max-w-6xl px-6 pb-28 pt-16 md:pt-24">
+        <div className="grid items-center gap-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <div className="text-center lg:text-left">
         <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-muted-foreground">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" /> AI Automation Agency
         </span>
-        <h1 className="mt-8 font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
+        <h1 className="mt-8 font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-6xl xl:text-7xl">
           Your business, <span className="text-glow">always on.</span>
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground lg:mx-0">
           We design AI voice agents and chatbots that answer every call, capture every lead and book every appointment — 24 hours a day.
         </p>
-        <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+        <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
           <a href="#contact" className="rounded-full bg-glow px-8 py-4 font-semibold text-primary-foreground shadow-[0_0_40px_-5px_var(--primary)] transition hover:scale-105">Book a Free Strategy Call</a>
           <button type="button" onClick={() => { document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" }); void call.toggleCall(); }} disabled={call.isBusy} aria-pressed={live} className={`glass rounded-full px-8 py-4 font-semibold hover:bg-muted disabled:cursor-wait disabled:opacity-70 ${callButtonClass}`}>{callLabel ?? "Hear the live demo"}</button>
+        </div>
+        </div>
+        <HeroVisual />
         </div>
         <div className="mx-auto mt-20 grid max-w-3xl grid-cols-3 gap-6 border-t border-border pt-10">
           {[["24/7", "Always answering"], ["<1s", "Response time"], ["3.2×", "More booked leads"]].map(([n, l]) => (
@@ -113,6 +130,10 @@ function Index() {
         </div>
       </section>
 
+      <RoiCalculator />
+
+      <IndustryTabs />
+
       <section id="services" className="relative z-10 mx-auto max-w-6xl px-6 py-24">
         <p className="text-center text-sm uppercase tracking-[0.2em] text-accent">Services</p>
         <h2 className="mt-4 text-center font-display text-4xl font-bold tracking-tight md:text-5xl">Automation that pays for itself.</h2>
@@ -139,6 +160,8 @@ function Index() {
           ))}
         </div>
       </section>
+
+      <Pricing />
 
       <section id="contact" className="relative z-10 mx-auto max-w-4xl px-6 py-24">
         <div className="glass relative overflow-hidden rounded-[2rem] p-8 md:p-14">
@@ -195,7 +218,21 @@ function Index() {
         </div>
       </section>
 
-      <footer className="relative z-10 border-t border-border py-10 text-center text-sm text-muted-foreground">© 2026 Pratham AI. All rights reserved.</footer>
+      <footer className="relative z-10 border-t border-border px-6 pb-28 pt-14 text-sm text-muted-foreground md:pb-14">
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <div>
+            <div className="font-display text-xl font-bold text-foreground">Pratham<span className="text-glow"> AI</span></div>
+            <p className="glass mt-5 inline-flex items-center gap-3 rounded-2xl px-4 py-3 text-foreground"><span className="text-gold">🎓</span> Certified AI Foundation — University of Helsinki (2 ECTS)</p>
+          </div>
+          <address className="grid gap-3 not-italic">
+            <a href={`mailto:${EMAIL}`} className="break-all hover:text-foreground">Email: {EMAIL}</a>
+            <a href={`tel:${PHONE}`} className="hover:text-foreground">Phone: {PHONE_DISPLAY}</a>
+            <span>Office: {ADDRESS}</span>
+          </address>
+        </div>
+        <p className="mx-auto mt-10 max-w-6xl border-t border-border pt-6 text-center">© 2026 Pratham AI. All rights reserved.</p>
+      </footer>
+      <FloatingContact phone={PHONE} whatsapp={WA} />
     </div>
   );
 }

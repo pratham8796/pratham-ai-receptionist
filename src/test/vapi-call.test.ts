@@ -10,7 +10,7 @@ import {
 describe("Nova browser call", () => {
   it("uses the supplied Vapi public key and assistant ID", () => {
     expect(VAPI_PUBLIC_KEY).toBe("cefde3da-89e8-48b1-9a51-2ed94e6eed58");
-    expect(VAPI_ASSISTANT_ID).toBe("0143d17e-50e5-4166-b442-1b95cb6af8aa");
+    expect(VAPI_ASSISTANT_ID).toBe("0143a37e-50e5-4766-bd42-fb5ddb8f4aaa");
   });
 
   it("becomes active only after Vapi confirms the call has started", () => {

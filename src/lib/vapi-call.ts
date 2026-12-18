@@ -1,5 +1,5 @@
 export const VAPI_PUBLIC_KEY = "cefde3da-89e8-48b1-9a51-2ed94e6eed58";
-export const VAPI_ASSISTANT_ID = "0143d17e-50e5-4166-b442-1b95cb6af8aa";
+export const VAPI_ASSISTANT_ID = "0143a37e-50e5-4766-bd42-fb5ddb8f4aaa";
 
 export type VapiCallStatus = "idle" | "connecting" | "active" | "ending";
 

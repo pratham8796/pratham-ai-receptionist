@@ -15,4 +15,11 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    resolve: {
+      // @vapi-ai/web requires Node's "events"; without this the browser build swaps in an
+      // empty stub and the SDK crashes on load ("Class extends value #<Object>").
+      alias: [{ find: /^events$/, replacement: "events/events.js" }],
+    },
+  },
 });
