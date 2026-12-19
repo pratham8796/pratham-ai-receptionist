@@ -15,13 +15,15 @@ import { FloatingContact } from "@/components/site/FloatingContact";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pratham AI — AI Automation & Voice Agent Agency" },
-      { name: "description", content: "AI chatbots, 24/7 voice agents and automated lead capture that turn every conversation into revenue." },
-      { property: "og:title", content: "Pratham AI — AI Automation & Voice Agent Agency" },
-      { property: "og:description", content: "AI chatbots, 24/7 voice agents and automated lead capture that turn every conversation into revenue." },
+      { title: "Pratham AI — Autonomous Voice AI & Business Automation Agency" },
+      { name: "description", content: "Pratham AI builds autonomous voice AI agents, AI chatbots and business automation that answer every call, book appointments and capture leads 24/7 for businesses in India and worldwide." },
+      { property: "og:title", content: "Pratham AI — Autonomous Voice AI & Business Automation Agency" },
+      { property: "og:description", content: "Pratham AI builds autonomous voice AI agents, AI chatbots and business automation that answer every call, book appointments and capture leads 24/7 for businesses in India and worldwide." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://pratham-ai-receptionist.lovable.app/" },
     ],
+    links: [{ rel: "canonical", href: "https://pratham-ai-receptionist.lovable.app/" }],
   }),
   component: Index,
 });
@@ -29,6 +31,7 @@ export const Route = createFileRoute("/")({
 const PHONE = "+918796302334";
 const PHONE_DISPLAY = "+91 8796302334";
 const EMAIL = "prathamsinhg12345@gmail.com";
+const CERTIFICATE_URL = "https://certificates.mooc.fi/validate/v8wxui0142d";
 const ADDRESS = "Roza Jalalpur, Greater Noida, UP, India";
 const WA = PHONE.replace(/\D/g, "");
 
@@ -222,7 +225,7 @@ function Index() {
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>
             <div className="font-display text-xl font-bold text-foreground">Pratham<span className="text-glow"> AI</span></div>
-            <p className="glass mt-5 inline-flex items-center gap-3 rounded-2xl px-4 py-3 text-foreground"><span className="text-gold">🎓</span> Certified AI Foundation — University of Helsinki (2 ECTS)</p>
+            <a href={CERTIFICATE_URL} target="_blank" rel="noreferrer" className="glass mt-5 inline-flex items-center gap-3 rounded-2xl px-4 py-3 text-foreground transition hover:border-primary/60 hover:shadow-[0_0_40px_-15px_var(--primary)]"><span className="text-gold">🎓</span> Certified AI Foundation — University of Helsinki (2 ECTS) <span aria-hidden className="text-accent">↗</span></a>
           </div>
           <address className="grid gap-3 not-italic">
             <a href={`mailto:${EMAIL}`} className="break-all hover:text-foreground">Email: {EMAIL}</a>

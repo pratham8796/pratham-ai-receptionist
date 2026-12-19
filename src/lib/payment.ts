@@ -13,7 +13,7 @@ export type PaymentInput = z.infer<typeof paymentSchema>;
 /** Same keys as the strategy-call lead so the existing n8n workflow accepts it. */
 export function paymentPayload(input: PaymentInput) {
   const data = paymentSchema.parse(input);
-  const price = plans.find((p) => p.name === data.plan)?.price ?? "";
+  const price = plans.find((p) => p.name === data.plan)?.inr ?? "";
   return {
     name: data.name,
     phone: data.phone,

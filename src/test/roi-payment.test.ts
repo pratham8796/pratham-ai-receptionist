@@ -20,7 +20,7 @@ describe("savings calculator", () => {
 
 describe("pricing and UPI payment", () => {
   it("lists the three plans at the stated prices", () => {
-    expect(plans.map((p) => [p.name, p.price])).toEqual([["Starter", "₹4,999"], ["Growth", "₹14,999"], ["Enterprise", "Custom"]]);
+    expect(plans.map((p) => [p.name, p.usd, p.inr])).toEqual([["Starter", "$149", "₹4,999"], ["Growth", "$399", "₹14,999"], ["Enterprise", "Custom", "Custom"]]);
   });
   it("uses the owner's UPI link in the app button and the QR code", () => {
     expect(UPI_LINK).toBe("upi://pay?pa=8796302334@ybl&pn=Pratham%20AI&cu=INR");
