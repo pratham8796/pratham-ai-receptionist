@@ -1,12 +1,10 @@
-import neural from "@/assets/neural-network.jpg.asset.json";
-
-/** Hero artwork: neural-network photo with glowing interface cards floating over it. */
+/** Hero artwork: abstract technology photo with glowing interface cards floating over it. */
 export function HeroVisual() {
   return (
     <div className="relative mx-auto w-full max-w-md">
       <div className="absolute -inset-6 rounded-full bg-glow opacity-30 blur-[80px]" aria-hidden />
       <div className="relative overflow-hidden rounded-[2rem] border border-primary/40 shadow-[0_0_80px_-20px_var(--primary)]">
-        <img src={neural.url} alt="Glowing neural network of connected nodes" width={1200} height={1200} fetchPriority="high" className="aspect-square w-full object-cover" />
+        <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=85" alt="Flowing blue and cyan abstract technology waves" width={1200} height={1200} fetchPriority="high" className="aspect-square w-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-t from-background via-background/20 to-transparent" aria-hidden />
       </div>
       <div className="glass animate-float absolute -left-3 top-8 rounded-2xl px-4 py-3 text-left shadow-[0_0_40px_-12px_var(--accent)] sm:-left-8">

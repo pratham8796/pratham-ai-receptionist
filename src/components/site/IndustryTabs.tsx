@@ -1,20 +1,16 @@
 import * as Tabs from "@radix-ui/react-tabs";
-import realEstate from "@/assets/industry-real-estate.jpg.asset.json";
-import clinic from "@/assets/industry-clinic.jpg.asset.json";
-import gym from "@/assets/industry-gym.jpg.asset.json";
-import ecommerce from "@/assets/industry-ecommerce.jpg.asset.json";
 
 const industries = [
-  { id: "real-estate", label: "Real Estate", image: realEstate.url, alt: "Modern villa with a pool", headline: "Every property enquiry answered before your competitor picks up.",
+  { id: "real-estate", label: "Real Estate", image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=85", alt: "Modern villa with a pool", headline: "Every property enquiry answered before your competitor picks up.",
     caller: "2BHK ka price kya hai? Site visit ho sakti hai?", nova: "Ji bilkul! 2BHK ₹68 lakh se start hai. Saturday 11 baje site visit book kar doon?",
     points: ["Answers buyer calls in Hinglish, day or night", "Books site visits straight into your calendar", "Emails brochures and follow-ups automatically"] },
-  { id: "clinics", label: "Clinics & Hospitals", image: clinic.url, alt: "Hospital reception desk", headline: "A front desk that never keeps a patient on hold.",
+  { id: "clinics", label: "Clinics & Hospitals", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=85", alt: "Hospital reception desk", headline: "A front desk that never keeps a patient on hold.",
     caller: "Doctor sahab kal available hain kya?", nova: "Haan ji, kal shaam 5 baje ka slot khaali hai. Appointment confirm kar doon?",
     points: ["Answers patient calls in Hinglish 24/7", "Books and reschedules appointments", "Emails confirmations and reminders automatically"] },
-  { id: "gyms", label: "Gyms & Salons", image: gym.url, alt: "Gym floor with rows of dumbbells", headline: "Fill every slot without picking up the phone.",
+  { id: "gyms", label: "Gyms & Salons", image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85", alt: "Gym floor with rows of dumbbells", headline: "Fill every slot without picking up the phone.",
     caller: "Membership ka kya charge hai? Trial milega?", nova: "Zaroor! Monthly plan ₹1,499 hai. Aapka free trial kal subah 7 baje book kar doon?",
     points: ["Answers membership and pricing calls in Hinglish", "Books trials, classes and salon appointments", "Emails renewal reminders and offers automatically"] },
-  { id: "ecommerce", label: "E-Commerce", image: ecommerce.url, alt: "Customer paying at a shop counter", headline: "Order questions solved in seconds, not tickets.",
+  { id: "ecommerce", label: "E-Commerce", image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85", alt: "Customer paying at a shop counter", headline: "Order questions solved in seconds, not tickets.",
     caller: "Mera order kab tak aayega?", nova: "Aapka order kal shaam tak deliver ho jayega. Tracking link aapko email kar diya hai!",
     points: ["Answers order and return calls in Hinglish", "Books callbacks and delivery slots", "Emails tracking updates and abandoned-cart nudges"] },
 ];
